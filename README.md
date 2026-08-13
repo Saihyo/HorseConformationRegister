@@ -2,8 +2,6 @@
 
 写真とプロフィール情報から、AIが競走馬・育成馬の馬体を多角的に分析し、和風の鑑定書スタイルで出力するWebアプリケーションです。
 
-![馬体鑑定帖](https://[ユーザー名].github.io/[リポジトリ名]/))
-
 ---
 
 ## 🌐 概要
@@ -38,7 +36,7 @@
   * HTML5 / CSS3 (レスポンシブ対応・和風テーマデザイン)
   * JavaScript (ES6+, Vanilla JS)
   * [Google Fonts](https://fonts.google.com/) (`Shippori Mincho`, `Zen Old Mincho`, `Zen Kaku Gothic New`)
-  * [Chart.js v4](https://www.chartjs.org/) (レーダーチャート描画)
+  * [Chart.js v4](https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js) (レーダーチャート描画)
 * **AI API / バックエンド連携:**
   * Anthropic Claude API (`claude-sonnet-4-6`)
 * **データ保存:**
@@ -46,24 +44,30 @@
 
 ---
 
-## 📁 ファイル構成
-
-単一のHTMLファイルで動作するように構築されています。
+## 📁 構成案
 
 .
-├── index.html        # アプリケーション本体（HTML / CSS / JS 統合）
+├── index.html        # アプリケーション本体
 └── README.md         # 本ドキュメント
 
 
 ---
 
-## 🚀 使い方 / 導入方法
+## ⚠️ GitHub公開時の重要な注意点（セキュリティ）
 
-### ローカルでの実行
-1. リポジトリをクローンまたはファイルをダウンロードします。
-2. `index.html` をブラウザで直接開くことで動作を確認できます。
+提供されているコードでは、フロントエンドのJavaScriptから直接 Anthropic API (`https://api.anthropic.com/v1/messages`) へリクエストを送信する構成になっています。
 
-※ 実際にAI鑑定を行う場合、ブラウザから直接 Anthropic API を呼び出しているため、必要に応じてAPIキーやCORS/プロキシの設定が必要になる場合があります。
+1. **APIキーのハードウェア・直書き厳禁**
+   * GitHubにコードをプッシュする際、コード内にAnthropicのAPIキー（`sk-ant-...` など）を含めないように注意してください。公開リポジトリにアップロードすると、自動検知されてキーが失効するか、不正利用される危険があります。
+2. **CORSおよびプロキシ（バックエンド）の検討**
+   * 通常、ブラウザから直接 Anthropic API を呼び出すとCORSエラーになるか、APIキーをクライアント側に露出させる必要があります。
+   * 本番運用やGitHub Pages等で公開する場合は、Cloudflare Workers、Vercel Serverless Functions、AWS Lambda などを経由してAPIキーを安全に管理する構成を推奨します。
+
+---
+
+## 💡 免責事項
+* 本ツールによるAIの鑑定期限・評価はあくまで画像および入力情報に基づく参考情報です。
+* 競走馬の購買・出資等の最終判断は、必ずご自身の目や専門家の判断で行ってください。
 
 ---
 
